@@ -50,12 +50,11 @@ const AnalyticsLoader = () => {
       }
 
       // Official GTM-KZH5PCBS is installed in public/index.html (head + noscript).
-      // GTM is the single source for GA4 (G-2YMJF3VYZ2) Page View.
-      // Do not inject a second GA4 gtag config or a second GTM container.
-      const gtmIsLive = gtmAlreadyInstalled("GTM-KZH5PCBS") || gtmAlreadyInstalled(gtmId);
-      if (gtmIsLive) {
+      // Do not inject a second GTM container.
+      // GA4 G-2YMJF3VYZ2 is loaded here because the published GTM container does
+      // not fire a GA4 config on its own. GTM may rewrite the gtag script URL.
+      if (gtmAlreadyInstalled("GTM-KZH5PCBS") || gtmAlreadyInstalled(gtmId)) {
         gtmId = "";
-        gaId = "";
       }
 
       if (gaId) {
