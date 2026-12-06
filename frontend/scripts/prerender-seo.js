@@ -170,7 +170,7 @@ function injectBodyContent(html, route) {
   if (!route.bodyHtml) return html;
   const noscript = `<noscript>${route.bodyHtml}</noscript>`;
   const seed = `<div id="carenest-seo-seed" data-seo-path="${escapeAttr(route.path)}">${route.bodyHtml}</div>
-<script>/* remove SEO seed once React mounts */(function(){var r=document.getElementById('root');if(!r)return;var obs=new MutationObserver(function(){var s=document.getElementById('carenest-seo-seed');if(s&&r.childNodes.length){s.remove();obs.disconnect();}});obs.observe(r,{childList:true});setTimeout(function(){var s=document.getElementById('carenest-seo-seed');if(s)s.remove();},8000);})();</script>`;
+<script>/* hide/remove SEO seed once React mounts so users do not see duplicate content */(function(){function hide(){var s=document.getElementById('carenest-seo-seed');var r=document.getElementById('root');if(s&&r&&r.childNodes.length){s.setAttribute('hidden','');s.style.display='none';s.remove();}}hide();document.addEventListener('DOMContentLoaded',hide);var r=document.getElementById('root');if(r&&window.MutationObserver){var obs=new MutationObserver(function(){hide();});obs.observe(r,{childList:true,subtree:true});}setTimeout(hide,100);setTimeout(hide,1000);setTimeout(hide,3000);})();</script>`;
   if (html.includes('id="root"')) {
     return html.replace(/<div id="root"><\/div>/, `${seed}<div id="root"></div>${noscript}`);
   }
