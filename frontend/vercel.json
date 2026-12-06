@@ -25,11 +25,6 @@
       "statusCode": 301
     },
     {
-      "source": "/blog",
-      "destination": "/",
-      "statusCode": 301
-    },
-    {
       "source": "/careers",
       "destination": "/about",
       "statusCode": 301
