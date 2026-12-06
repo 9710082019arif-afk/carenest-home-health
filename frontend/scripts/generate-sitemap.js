@@ -27,6 +27,14 @@ const add = (loc, priority, changefreq = "weekly") => {
   ["/cancellation-policy", "0.3"],
 ].forEach(([p, pri]) => add(p, pri, p.includes("policy") || p === "/terms" ? "yearly" : "weekly"));
 
+add("/blog", "0.7", "weekly");
+[
+  "/blog/nursing-care-at-home-in-pune",
+  "/blog/cost-of-home-healthcare-in-pune",
+  "/blog/bedridden-patient-care-at-home",
+  "/blog/care-after-hospital-discharge-pune",
+].forEach((p) => add(p, "0.6", "monthly"));
+
 SERVICES.forEach((s) => add(`/services/${s}`, "0.9"));
 LOCATIONS.forEach((l) => add(`/locations/${l}`, l === "pune" ? "0.9" : "0.6", "monthly"));
 LOCATIONS.forEach((l) =>
