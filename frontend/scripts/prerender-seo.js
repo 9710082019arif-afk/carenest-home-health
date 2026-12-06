@@ -184,7 +184,8 @@ console.log("prerender-seo: injected path-aware SEO bootstrap into build/index.h
 let count = 0;
 ROUTES.filter((r) => r.path !== "/").forEach((route) => {
   let html = applyHead(mainHtml, route);
-  html = injectSchema(html, route);\n  html = injectBodyContent(html, route);
+  html = injectSchema(html, route);
+  html = injectBodyContent(html, route);
   const outFile = path.join(buildDir, route.file);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, html);
