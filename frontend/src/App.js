@@ -14,6 +14,8 @@ import CityService from "@/pages/CityService";
 import Legal from "@/pages/Legal";
 import { AdminLogin, AdminDashboard } from "@/pages/Admin";
 import NotFound from "@/pages/NotFound";
+import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
 import AnalyticsLoader from "@/components/AnalyticsLoader";
 import { PAGE_REDIRECTS } from "@/data/redirects";
 
@@ -40,6 +42,8 @@ function App() {
         <Route path="/locations/:city/:slug" element={<CityService />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/faq" element={<FAQ />} />
+        <Route path="/blog" element={<Blog />} />
+        <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/privacy-policy" element={<Legal slug="privacy-policy" />} />
         <Route path="/terms" element={<Legal slug="terms" />} />
         <Route path="/refund-policy" element={<Legal slug="refund-policy" />} />
