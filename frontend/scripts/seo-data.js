@@ -40,7 +40,6 @@ const PAGE_REDIRECTS = {
   "/book-appointment": "/contact",
   "/gallery": "/",
   "/testimonials": "/",
-  "/blog": "/",
   "/careers": "/about",
 };
 
