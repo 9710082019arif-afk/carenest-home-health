@@ -45,7 +45,9 @@ const BlogPost = () => {
   return (
     <Layout>
       <SEOHead seo={seo} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      {typeof document !== "undefined" && !document.getElementById("carenest-article-schema") ? (
+        <script type="application/ld+json" id="carenest-article-schema-react" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      ) : null}
       <article className="mx-auto max-w-3xl px-4 py-12">
         <p className="text-xs uppercase tracking-wide text-slate-500">{post.category} · {post.date}</p>
         <h1 className="mt-2 text-3xl font-semibold text-[#0D3B66]">{post.title}</h1>
